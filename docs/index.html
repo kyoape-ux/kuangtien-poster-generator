@@ -992,7 +992,7 @@ body.tool-pan #cscroll:active{cursor:grabbing}
   <button class="ntab ntab-act" onclick="document.getElementById('proj-load-inp').click()" title="開啟 .ktposter 專案檔"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M2 5a1 1 0 011-1h3l1.5 2H13a1 1 0 011 1v6a1 1 0 01-1 1H3a1 1 0 01-1-1V5z"/></svg> <span class="tl">開啟專案</span></button>
   <input type="file" id="proj-load-inp" accept=".ktposter,.json" style="display:none" onchange="loadProject(this)">
   <button class="ntab ntab-act plain" onclick="showTos()" title="使用須知"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.5v4M8 5.5v.5"/></svg> <span class="tl">使用須知</span></button>
-  <span class="ver" style="margin-left:6px">v3.2</span>
+  <span class="ver" style="margin-left:6px">v3.3</span>
   <span id="build-ts" style="font-size:11px;color:rgba(255,255,255,.45);margin-left:6px">updated: —</span>
 </div>
 
@@ -1559,7 +1559,7 @@ body.tool-pan #cscroll:active{cursor:grabbing}
 <!-- CANVAS AREA -->
 <div id="ca">
   <div id="ca-main">
-    <div id="canva-note"><span><b>海報建議改用 Canva</b>：多人協作、範本多、手機也能改。本編輯器試行保留至 <span id="canva-deadline"></span>，之後視同仁意見決定是否下架；需要的檔案請先用「儲存專案」備份。</span><button onclick="canvaGuideOpen()">Canva 起手式</button><button class="x" onclick="canvaNoteHide()" title="本次不再顯示">✕</button></div>
+    <div id="canva-note"><span><b>正式長篇海報</b>建議用 Canva／PPT；本工具更適合快速圖卡、院內公告與素材處理。需要公版與尺寸建議，可查看起手式。</span><button onclick="canvaGuideOpen()">查看建議</button><button class="x" onclick="canvaNoteHide()" title="本次不再顯示">✕</button></div>
     <div class="catop">
       <button class="btn btn-blue btn-sm" id="tool-v" onclick="setToolMode('select')" title="選取 (V)"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M4 2l16 10-7 1.5L9 22z"/></svg></button>
       <button class="btn btn-ghost btn-sm" id="tool-h" onclick="setToolMode('pan')" title="手型平移 (H)"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 11V8a2 2 0 0 0-4 0v3M14 8V6a2 2 0 0 0-4 0v5M10 7a2 2 0 0 0-4 0v6M6 13l-.4 1.6A4 4 0 0 0 9.5 20h5a4 4 0 0 0 4-4v-2a2 2 0 0 0-2-2h-1"/></svg></button>
@@ -1686,8 +1686,29 @@ body.tool-pan #cscroll:active{cursor:grabbing}
     .q-hint b{color:#13245e;font-weight:700}
   </style>
   <div class="home-wrap">
-    <div class="home-h">今天要完成什麼？</div>
-    <div class="home-sub">光田綜合醫院 美編小助手 — 選一個開始</div>
+    <div class="studio-hero">
+      <div class="studio-hero-copy">
+        <div class="studio-kicker"><span class="studio-kicker-dot"></span>光田視覺工作台</div>
+        <div class="home-h">今天要完成什麼？</div>
+        <div class="home-sub">先選一個方向，從正確尺寸開始；圖卡、照片、浮水印與 QR 碼都在同一個工作台完成。</div>
+      </div>
+      <div class="studio-hero-note">
+        <div class="studio-note-label">工作方式</div>
+        <div class="studio-note-title">先做內容，再決定輸出</div>
+        <div class="studio-note-copy">所有工具都在瀏覽器本機運作。完成後可下載高解析 PNG、PDF 或 SVG，不必登入。</div>
+      </div>
+    </div>
+
+    <div class="quick-create">
+      <div class="quick-create-head"><span>快速建立</span><small>常用尺寸</small></div>
+      <div class="quick-create-grid">
+        <button class="quick-size" onclick="quickStart('A4 直式',794,1123)"><span class="quick-size-icon portrait"></span><span><b>A4 直式</b><small>公告・申請・單頁</small></span></button>
+        <button class="quick-size" onclick="quickStart('A4 橫式',1123,794)"><span class="quick-size-icon landscape"></span><span><b>A4 橫式</b><small>簡報・活動資訊</small></span></button>
+        <button class="quick-size" onclick="quickStart('社群圖卡',1080,1080)"><span class="quick-size-icon square"></span><span><b>社群圖卡</b><small>1:1・LINE・社群</small></span></button>
+        <button class="quick-size" onclick="quickStart('社群直式',1080,1350)"><span class="quick-size-icon story"></span><span><b>社群直式</b><small>貼文・活動宣傳</small></span></button>
+        <button class="quick-size custom" onclick="switchTab('poster',document.getElementById('ntab-poster'))"><span class="quick-size-plus">＋</span><span><b>自訂尺寸</b><small>印刷或指定規格</small></span></button>
+      </div>
+    </div>
 
     <div id="home-recent" class="q-recent" style="display:none" onclick="homeOpenRecent()">
       <div class="hcard-ic" style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#2DD4BF,#0D9488);--glow:rgba(45,212,191,.35)"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16"><path d="M2.5 8a5.5 5.5 0 105.5-5.5"/><path d="M2.5 4.5V8H6"/></svg></div>
@@ -2912,11 +2933,17 @@ function getSzLabel(w, h, name){
 
 function selSz(el, name, w, h){
   document.querySelectorAll('.sc').forEach(e=>e.classList.remove('on'));
-  el.classList.add('on');
+  if(el) el.classList.add('on');
   S.W = w; S.H = h; S.name = name;
   renderBg();
   document.getElementById('inW').value = w;
   document.getElementById('inH').value = h;
+}
+
+function quickStart(name,w,h){
+  switchTab('poster',document.getElementById('ntab-poster'));
+  selSz(null,name,w,h);
+  setTimeout(()=>{ zfit(); snack(`已建立 ${name} 畫布，開始加入內容吧`,2200); },80);
 }
 
 function applyCustom(){
@@ -10443,7 +10470,7 @@ const Collage = {
   <span style="color:#d1d5db">|</span>
   <span onclick="showTos()" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.5v4M8 5.5v.5"/></svg> 使用須知</span>
   <span style="color:#d1d5db">|</span>
-  <span>v3.2</span>
+  <span>v3.3</span>
 </div>
 
 <script>
@@ -10453,7 +10480,7 @@ const TOS_KEY = 'kt_tos_accepted';
 const WORKER_API='https://ktgh-poster-gen.ktghvideo.workers.dev';
 
 // ═══ Canva 起手式（海報編輯過渡期導引） ═══
-const CANVA_DEADLINE='2026-11-28';
+const CANVA_DEADLINE='';
 const CANVA_TEMPLATES=[];   // 美編上架後在這裡加：{name:'電視圖卡 橫式', url:'https://www.canva.com/...', note:'1920×1080'}
 const CANVA_BRAND=[['寧靜靛','#14286E'],['寬廣藍','#00AAC8'],['生命綠','#6EC300'],['沉穩綠','#006341'],['熱情紅','#E11928'],['陽光黃','#FFB900'],['大地棕','#AA7D5F'],['純淨白','#FFFFFF']];
 const CANVA_SIZES=[['電視圖卡 橫式','1920 × 1080 px'],['電視圖卡 直式','1080 × 1920 px'],['社群貼文','1080 × 1080 px'],['限時動態','1080 × 1920 px'],['Facebook 封面','1702 × 630 px'],['A4 直式','21 × 29.7 cm'],['A3 直式','29.7 × 42 cm'],['A2 直式','42 × 59.4 cm'],['A1 直式','59.4 × 84.1 cm'],['A0 直式','84.1 × 118.9 cm'],['展板','90 × 120 cm']];
@@ -10462,7 +10489,7 @@ function canvaCopy(t){ const done=()=>snack('已複製 '+t,1800); if(navigator.c
 function canvaGuideOpen(){
   const b=document.getElementById('cv-body');
   b.innerHTML=`
-  <div class="cv-warn">海報編輯器試行保留至 <b>${CANVA_DEADLINE}</b>，之後視同仁意見決定是否下架。需要保留的作品請先用海報編輯的「儲存專案」備份，或下載 PNG／PDF。</div>
+  <div class="cv-warn"><b>怎麼選工具？</b> 快速圖卡、公告、照片處理可直接在這裡完成；需要多人協作、長篇研究海報或更自由的版型，建議改用 Canva／PowerPoint。這裡提供院徽、品牌色與尺寸資料，方便快速起稿。</div>
   <div class="cv-sec"><h4>開始用 Canva（三步）</h4><ol>
     <li>到 <a href="https://www.canva.com/zh_tw/" target="_blank" rel="noopener">canva.com</a> 用公務信箱註冊免費版。</li>
     <li>從下方「美編公版」開啟範本（點「使用此範本」會複製一份給你）；沒有合適公版就依尺寸對照表自訂尺寸。</li>
@@ -10522,6 +10549,59 @@ window._tosShownThisSession = false;
 
 
 </script>
+
+<!-- ═══ Studio redesign layer: clearer hierarchy, faster first action ═══ -->
+<style>
+  :root{--studio-ink:#14286E;--studio-cyan:#00AAC8;--studio-mint:#0D9488;--studio-line:#dfe8ee}
+  #nav{height:52px;padding:0 18px;background:linear-gradient(112deg,#10224a 0%,#143d67 58%,#0a6b77 100%);box-shadow:0 4px 18px rgba(20,40,110,.16);gap:4px}
+  #nav .ntab{height:52px;font-size:12px;border-top:0;border-bottom:3px solid transparent}
+  #nav .ntab.on{background:rgba(255,255,255,.12);border-bottom-color:#67e8f9}
+  #nav .logo{margin-right:16px}
+  #main{height:calc(100vh - 52px - 24px)}
+  .studio-hero{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;align-items:end;margin-bottom:26px}
+  .studio-kicker{display:flex;align-items:center;gap:8px;color:#0d9488;font-size:12px;font-weight:800;letter-spacing:1.8px;margin-bottom:13px}
+  .studio-kicker-dot{width:8px;height:8px;border-radius:50%;background:#00aac8;box-shadow:0 0 0 5px rgba(0,170,200,.12)}
+  .home-h{text-align:left;font-size:36px;line-height:1.2;letter-spacing:-.8px;color:#14286E;margin-bottom:10px}
+  .home-sub{text-align:left;max-width:620px;color:#60758a;font-size:15px;line-height:1.75;margin:0}
+  .studio-hero-note{background:linear-gradient(145deg,#14286E,#1e5d91);color:#fff;border-radius:18px;padding:19px 20px;box-shadow:0 16px 34px rgba(20,40,110,.20);position:relative;overflow:hidden}
+  .studio-hero-note:after{content:'';position:absolute;width:140px;height:140px;right:-55px;top:-62px;border-radius:50%;border:20px solid rgba(103,232,249,.18)}
+  .studio-note-label{position:relative;font-size:10px;letter-spacing:1.5px;color:#8eeaf3;font-weight:800;margin-bottom:9px}
+  .studio-note-title{position:relative;font-size:18px;font-weight:800;margin-bottom:7px}
+  .studio-note-copy{position:relative;font-size:12px;line-height:1.65;color:rgba(255,255,255,.78)}
+  .quick-create{background:rgba(255,255,255,.76);border:1px solid rgba(210,225,232,.9);border-radius:18px;padding:15px 16px 16px;margin-bottom:24px;box-shadow:0 8px 22px rgba(20,40,90,.055);backdrop-filter:blur(8px)}
+  .quick-create-head{display:flex;align-items:center;gap:10px;margin:0 3px 11px;color:#14286E;font-size:13px;font-weight:800;letter-spacing:.4px}
+  .quick-create-head small{font-size:11px;color:#94a3b8;font-weight:500;letter-spacing:0}
+  .quick-create-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .quick-size{display:flex;align-items:center;gap:10px;text-align:left;min-width:0;border:1px solid #dfe8ee;background:#fff;border-radius:12px;padding:11px 10px;cursor:pointer;color:#26364b;transition:.16s;box-shadow:0 2px 5px rgba(20,40,90,.03)}
+  .quick-size:hover{transform:translateY(-2px);border-color:#66c9d7;box-shadow:0 8px 18px rgba(0,170,200,.13)}
+  .quick-size b{display:block;font-size:12px;white-space:nowrap}
+  .quick-size small{display:block;font-size:10px;color:#8293a3;margin-top:3px;white-space:nowrap}
+  .quick-size-icon{display:block;width:26px;height:32px;border:2px solid #3aa5a0;border-radius:4px;flex:0 0 auto;position:relative;background:linear-gradient(180deg,#ecfbfc,#fff)}
+  .quick-size-icon:after{content:'';position:absolute;left:4px;right:4px;bottom:6px;height:2px;background:#8edbe3;box-shadow:0 -5px 0 #c2eef2}
+  .quick-size-icon.landscape{width:34px;height:25px;margin:3.5px 0}
+  .quick-size-icon.square{width:29px;height:29px;margin:1.5px 0}
+  .quick-size-icon.story{border-color:#6a6dbc;height:33px;background:linear-gradient(180deg,#f0f0ff,#fff)}
+  .quick-size.custom{border-style:dashed;background:#f8fbfc}
+  .quick-size-plus{width:28px;height:28px;border-radius:9px;background:#e8f6f7;color:#0d9488;display:grid;place-items:center;font-size:20px;font-weight:400;flex:0 0 auto}
+  .home-grid{gap:14px}
+  .hcard{border-radius:16px;padding:19px 18px;gap:11px;box-shadow:0 2px 8px rgba(20,40,90,.045)}
+  .hcard:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(13,148,136,.13)}
+  .hcard-t{font-size:15px}.hcard-d{font-size:12px;line-height:1.55}
+  .q-main{border-radius:16px;padding:19px 21px;box-shadow:0 11px 25px rgba(16,160,110,.22)}
+  .q-main:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(16,160,110,.3)}
+  @media(max-width:900px){.studio-hero{grid-template-columns:1fr}.studio-hero-note{max-width:520px}.quick-create-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:600px){.home-wrap{padding:30px 16px 45px}.home-h{font-size:29px}.quick-create-grid{grid-template-columns:repeat(2,1fr)}.quick-size{padding:10px 8px}.studio-hero{gap:18px}}
+  /* editor: make the canvas feel like a workspace, not a form */
+  #ca{background:#edf2f6}
+  .catop{min-height:46px;padding:6px 12px;background:rgba(255,255,255,.94);box-shadow:0 1px 0 rgba(20,40,90,.06);backdrop-filter:blur(8px)}
+  #cscroll{background:radial-gradient(circle at 50% 35%,#f8fbfd 0%,#e6edf2 70%)}
+  #tpl-panel,#sb{box-shadow:2px 0 12px rgba(20,40,90,.035);z-index:2}
+  #tpl-panel{width:184px;min-width:184px}
+  #sb{width:326px;min-width:326px}
+  #dlbar{padding:10px 12px;background:#fff;box-shadow:0 -4px 14px rgba(20,40,90,.07)}
+  #canva-note{padding:8px 14px;background:#fffaf0;border-bottom-color:#f3d47a;color:#665000}
+  #canva-note button{padding:4px 11px}
+</style>
 
 <!-- Context Menu -->
 <div id="ctx-menu">
