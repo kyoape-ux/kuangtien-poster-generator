@@ -1,0 +1,52 @@
+/* 海報工作區右側的簡報下載與公版表單 */
+.ppt-side{display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;min-width:0;
+  padding:10px 7px;gap:12px;border:1px solid #cddfe9;border-radius:9px;background:linear-gradient(115deg,#fff 15%,#e7f3fb);
+  text-decoration:none;color:#133454;cursor:pointer;text-align:left}
+.ppt-side:hover{border-color:#258b82;box-shadow:0 3px 10px #14467112}
+.ppt-side img{display:block;object-fit:contain;box-shadow:0 3px 10px #13345025;max-width:100%;max-height:100%;border-radius:3px}
+.ppt-side .library-info{display:flex;flex-direction:column;gap:3px;align-items:center;color:#153256}
+.ppt-side b{font-size:14px}.ppt-side small{font-size:12px;color:#49647d;line-height:1.5}
+.ppt-side .library-action{font-size:12px;font-weight:700;color:#006c65}
+.catalog-empty{grid-column:1/-1;padding:16px 10px;color:#465e77;font-size:14px;line-height:1.7}
+#layout-switch[hidden]{display:none}
+/* 公版填寫與預覽 */
+#layout-form{width:min(960px,95vw);max-width:95vw;max-height:94vh;max-height:94dvh;margin:auto;background:#fff;border:0;border-radius:18px;color:#143452;box-shadow:0 16px 64px #14274440;padding:0}
+#layout-form::backdrop{background:#10274192}
+#layout-form form{display:flex;flex-direction:column;height:min(720px,90vh);height:min(720px,90dvh)}
+#layout-form :is(header,footer){display:flex;align-items:center;gap:13px;justify-content:space-between;padding:14px 22px;flex-shrink:0}
+#layout-form header{border-bottom:1px solid #d8e1e7}
+#layout-form h2{font-size:20px;line-height:1.45}
+#layout-form button{font:inherit;cursor:pointer;color:inherit;border:1px solid #cedee5;background:white;border-radius:9px;font-size:14px;font-weight:650;min-height:40px;line-height:1.4;padding:8px 14px}
+#layout-form button:hover{background:#edf6f7}
+#layout-form #layout-close{min-width:40px;font-size:25px;line-height:1;padding:4px;border:none}
+#layout-form .layout-body{min-height:0;display:grid;grid-template-columns:minmax(320px,41%) 1fr;grid-template-rows:minmax(0,1fr);flex:1}
+.layout-entries{overflow-y:auto;overscroll-behavior:contain;padding:18px 22px 24px}
+#layout-switch{display:flex;gap:8px;margin-bottom:16px}
+#layout-switch button{flex:1}
+#layout-switch [aria-pressed=true]{background:#e1f6f1;color:#005d5a;border-color:#45a79c}
+#layout-fields{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#layout-fields label{font-size:14px;font-weight:650;line-height:1.5}
+#layout-fields :is(input,textarea){display:block;font:inherit;font-size:16px;font-weight:400;color:#153256;line-height:1.5;width:100%;border:1px solid #b7cdd9;min-height:42px;margin-top:5px;padding:8px 10px;border-radius:8px;resize:vertical;background:white}
+#layout-fields [aria-invalid=true]{border-color:#bc3832}
+#layout-form :focus-visible,.ppt-side:focus-visible{outline:3px solid #13877e;outline-offset:2px}
+.layout-visual{display:flex;min-height:0;flex-direction:column;background:#edf3f6;align-items:center;justify-content:center;padding:17px;gap:14px;min-width:0}
+#layout-size{font-size:14px;font-weight:600;line-height:1.5;color:#405b74;text-align:center}
+.layout-sheet{min-height:0;flex:1;display:grid;width:100%;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center}
+#layout-preview{max-width:100%;max-height:100%;height:auto;width:auto;box-shadow:0 5px 20px #16355525;background:white}
+#layout-form footer{border-top:1px solid #d8e1e7}
+#layout-form #layout-apply{background:#00756d;border-color:#00756d;color:white;min-width:145px}
+#layout-form #layout-apply:disabled{background:#687e8d;border-color:#687e8d}
+#layout-form #layout-apply:enabled:hover{background:#005f58}
+#layout-message{flex:1;font-size:14px;line-height:1.6;color:#4b667b}
+#layout-message.invalid{color:#a92b24}
+@media(max-width:710px){
+  #layout-form :is(header,footer){padding:8px 12px;gap:6px}
+  #layout-form h2{font-size:17px}
+  #layout-form .layout-body{display:flex;flex-direction:column-reverse}
+  .layout-visual{flex:0 0 36%;gap:6px;padding:8px}
+  #layout-size{font-size:12px}
+  .layout-entries{flex:1;padding:12px 16px}
+  #layout-form footer{flex-wrap:wrap}
+  #layout-message{order:-1;flex:0 0 100%;font-size:13px}
+  #layout-form #layout-apply{min-width:0}
+}

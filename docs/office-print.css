@@ -1,0 +1,88 @@
+/* 辦公室列印工作區 */
+#kp-print{--k-ink:#123456;--k-muted:#526c82;--k-green:#00756e;--k-line:#d7e4e9;padding:0;margin:auto;width:min(1060px,96vw);max-width:none;max-height:96vh;max-height:96dvh;background:white;color:var(--k-ink);font:14px/1.55 'Noto Sans TC','PingFang TC',sans-serif;border:0;border-radius:18px;overflow:hidden;box-shadow:0 20px 80px #0f234942}
+#kp-print::backdrop{background:#0b223b8f}
+#kp-print[open]{display:flex;flex-direction:column}
+#kp-print [hidden]{display:none!important}
+#kp-print :focus-visible{outline:3px solid #00877d70;outline-offset:2px}
+#kp-print button,#kp-print select{cursor:pointer}
+#kp-print button{color:var(--k-ink);background:#fff;min-height:40px;padding:7px 13px;font-weight:600;border-radius:9px;border:1px solid var(--k-line);line-height:1.45}
+#kp-print button:disabled{opacity:.48;cursor:default}
+#kp-print button:enabled:hover{background:#e8f5f3;color:#07544d}
+#kp-print .kp-bar,#kp-print .kp-actions,.kp-switch,.kp-pages,.kp-controls{display:flex;align-items:center;gap:10px}
+#kp-print .kp-bar,#kp-print .kp-actions{flex-wrap:wrap;flex-shrink:0;padding:14px 22px}
+#kp-print .kp-bar{border-bottom:1px solid var(--k-line)}
+#kp-print h2{font-size:19px;margin-right:12px}
+#kp-print #kp-close{border:0;font-size:24px;margin-left:auto;padding:2px 9px;min-width:42px}
+.kp-switch{gap:4px;border-radius:12px;background:#eff4f7;padding:4px}
+#kp-print .kp-switch button{border:0;background:transparent;font-size:14px;white-space:nowrap}
+#kp-print .kp-switch button[aria-pressed="true"]{background:#14375e;color:white}
+#kp-print .kp-main{display:grid;grid-template-columns:40% 60%;grid-template-rows:minmax(0,1fr);min-height:0;overflow:auto}
+#kp-print .kp-form{padding:20px 23px 24px;min-width:0;overflow:auto}
+.kp-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:14px 12px}
+#kp-print .kp-wide{grid-column:1/-1}
+#kp-print .kp-field{display:flex;flex-direction:column;gap:5px;font-weight:650;font-size:14px;min-width:0}
+#kp-print input:not([type=checkbox]),#kp-print textarea,#kp-print select{font-family:inherit;width:100%;font-size:15px;font-weight:400;padding:9px 11px;border:1px solid #b8cdd9;background:#fff;border-radius:8px;color:#142e4e;min-height:42px}
+#kp-print textarea{line-height:1.65;min-height:115px;resize:vertical}
+#kp-print input::placeholder,#kp-print textarea::placeholder{color:#6b8393}
+#kp-print input[type=checkbox]{width:17px;height:17px;accent-color:var(--k-green);flex-shrink:0}
+#kp-print .kp-check{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+#kp-print .kp-form p{color:var(--k-muted);font-size:13px;line-height:1.65}
+#kp-print .kp-form p.kp-help{margin-top:18px;border-top:1px solid var(--k-line);padding-top:14px}
+#kp-print .kp-form p.kp-guide{font-size:14px;margin-bottom:16px;color:#385d68;padding:12px 14px;background:#e9f6f4;border-radius:10px}
+#kp-print .kp-form p.kp-guide.draft{background:#fff5dd;color:#744b12}
+.kp-preview{min-width:0;background:#edf3f6;padding:16px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-height:clamp(430px,64dvh,640px);height:100%;overflow:hidden}
+.kp-pages{justify-content:center;min-height:38px;font-size:13px}
+.kp-pages span{margin-right:auto;color:#3d5a70;font-weight:650}
+#kp-print .kp-pages button{padding:5px 10px;min-height:34px}
+.kp-pages output{font-size:13px;color:#395467;font-variant-numeric:tabular-nums}
+.kp-paper{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+#kp-canvas{display:block;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 3px 14px #17264525;background:#fff}
+#kp-state{max-width:340px;padding:20px;text-align:center;line-height:1.75;color:var(--k-muted)}
+#kp-caption{text-align:center;font-size:13px;color:#48647a;line-height:1.55}
+#kp-print.zoomed .kp-main{grid-template-columns:1fr}
+#kp-print.zoomed .kp-form{display:none}
+#kp-print.zoomed .kp-preview{height:min(74dvh,950px)}
+#kp-print .kp-actions{border-top:1px solid var(--k-line);gap:9px}
+#kp-print .kp-actions p{font-size:13px;color:#496174;margin:0 auto 0 4px}
+#kp-print .kp-actions p:empty{display:none}
+#kp-print .kp-actions #kp-alert{color:#a13929;flex:1;min-width:130px}
+#kp-print #kp-download{background:var(--k-green);color:white;border:none;font-size:15px;min-height:44px;padding:10px 20px;margin-left:auto}
+#kp-print #kp-download:enabled:hover{background:#005d58}
+@media(max-width:960px){
+ #kp-print .kp-main{grid-template-columns:47% 53%}
+ #kp-print .kp-form{padding:16px}
+ #kp-print .kp-extra{display:none}
+}
+@media(max-width:740px){
+ #kp-print{width:100vw;max-height:100vh;max-height:100dvh;height:100dvh;border-radius:0}
+ #kp-print .kp-bar,#kp-print .kp-actions{gap:6px;padding:9px 13px}
+ #kp-print .kp-bar h2{font-size:17px}
+ #kp-print .kp-bar .kp-switch{order:3;flex:0 0 100%;justify-content:space-between;gap:0}
+ #kp-print .kp-switch button{font-size:13px;padding:8px 5px;flex:1}
+ #kp-print .kp-main{display:flex;flex:1;flex-direction:column}
+ #kp-print .kp-form{overflow:visible;padding:14px;flex-shrink:0}
+ #kp-print .kp-preview{min-height:380px;height:64dvh;padding:12px;flex-shrink:0}
+ #kp-print .kp-form p.kp-guide{font-size:13px;margin-bottom:12px}
+ #kp-print .kp-form p.kp-help{margin-top:12px;padding-top:10px}
+ #kp-print input:not([type=checkbox]),#kp-print select,#kp-print textarea{font-size:16px}
+ #kp-print .kp-controls{gap:10px}
+ #kp-print .kp-actions{padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+ #kp-print .kp-actions #kp-alert{flex-basis:100%;order:-1;line-height:1.45}
+ #kp-print .kp-actions button{font-size:13px;padding:8px 10px}
+ #kp-print #kp-download{font-size:14px;padding:9px 14px}
+ #kp-print.zoomed .kp-preview{flex:1;height:100%;min-height:300px}
+ #kp-print .kp-pages{gap:6px}
+}
+@media(max-width:365px){
+ #kp-print .kp-switch button{font-size:12px;padding-inline:4px}
+ #kp-print #kp-download{font-size:13px;padding-inline:8px}
+ #kp-print .kp-actions button{padding-inline:7px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #kp-print .kp-bar{padding-block:4px}
+ #kp-print .kp-actions{padding-block:5px}
+ #kp-print .kp-bar h2{display:none}
+ #kp-print .kp-bar .kp-switch{order:0;flex:1}
+ #kp-print #kp-close{order:2}
+ #kp-print .kp-preview,#kp-print.zoomed .kp-preview{height:480px;min-height:440px}
+}

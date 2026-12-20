@@ -2,9 +2,9 @@
   "categories": [
     {
       "id": "logo",
-      "name": "醫院 LOGO",
+      "name": "醫院 Logo",
       "items": [
-        { "id": "ktgh-logo", "name": "光田主LOGO", "url": "./assets/ktgh-logo.png", "thumb": "./assets/ktgh-logo.png" }
+        { "id": "ktgh-logo", "name": "光田主 Logo", "url": "./assets/ktgh-logo.png", "thumb": "./assets/ktgh-logo.png" }
       ]
     },
     {

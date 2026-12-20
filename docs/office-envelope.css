@@ -1,0 +1,56 @@
+/* 既有紙材套印，編輯區與列印畫布分離。 */
+#kp-print[data-kind=envelope] .kp-main{height:clamp(420px,73dvh,790px)}
+#kp-print[data-kind=envelope] .kp-preview{min-height:0}
+#kp-print[data-kind=envelope] #kp-canvas{touch-action:none;cursor:move;user-select:none;-webkit-user-select:none}
+#kp-print[data-kind=envelope] .kp-form{padding:16px 20px 20px}
+#kp-print[data-kind=envelope] .kp-form p.kp-guide{margin-bottom:12px;padding:10px 12px}
+#kp-print[data-kind=envelope] .kp-form p.kp-help{margin-top:12px;padding-top:11px}
+#kp-print[data-kind=envelope] .kp-controls,#env-writing{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+.env-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.env-sizes{grid-template-columns:minmax(0,1.65fr) minmax(110px,1fr)}
+.env-type{align-items:start;grid-template-columns:repeat(3,minmax(0,1fr))}
+.env-coords{grid-template-columns:1fr 1fr auto}
+.env-stack{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+.env-inline{display:flex;align-items:center;gap:22px}
+#kp-print[data-kind=envelope] .kp-field{font-size:13px;gap:4px}
+#kp-print[data-kind=envelope] input:not([type=checkbox]),#kp-print[data-kind=envelope] select{min-height:38px;padding:6px 9px}
+#kp-print[data-kind=envelope] #env-text{min-height:63px;padding:7px 10px;line-height:1.5}
+#kp-print[data-kind=envelope] #env-color{width:42px;height:30px;min-height:30px;padding:2px;cursor:pointer}
+#kp-print[data-kind=envelope] .env-add button{color:#00685f;background:#eff9f7;border-color:#acd6d0}
+#kp-print[data-kind=envelope] .env-add button:enabled:hover{background:#daefed}
+#kp-print[data-kind=envelope] .env-row button{padding:6px 10px;min-height:38px;font-size:14px}
+#kp-print #env-remove{color:#a63e38}
+#kp-print #env-position{border-top:1px solid var(--k-line);padding-top:10px}
+#kp-print #env-position p{margin-top:6px}
+#kp-print #env-image-size{padding:7px 0}
+#kp-print #env-proof{color:#075e63;border-color:#c5dcdf;white-space:nowrap}
+#kp-print #kp-print-now{background:var(--k-green);color:white;border:0;min-height:44px;min-width:100px;font-size:15px}
+#kp-print #kp-print-now:enabled:hover{background:#005d58}
+#kp-print[data-kind=envelope] #kp-download{background:white;color:#00685f;border:1px solid #acd6d0;min-height:44px;margin-left:auto;padding:8px 14px;order:1}
+#kp-print[data-kind=envelope] #kp-print-now{order:2;margin-left:0}
+#kp-print[data-kind=envelope] select{
+ appearance:none;-webkit-appearance:none;padding-right:25px;
+ background-image:linear-gradient(45deg,transparent 50%,#526c82 50%),linear-gradient(135deg,#526c82 50%,transparent 50%);
+ background-position:calc(100% - 15px) center,calc(100% - 10px) center;
+ background-size:5px 5px;background-repeat:no-repeat
+}
+@media(max-width:960px){
+ #kp-print[data-kind=envelope] .kp-form{padding:14px}
+ #kp-print[data-kind=envelope] #kp-download{margin-left:auto}
+}
+@media(max-width:740px){
+ #kp-print[data-kind=envelope] .kp-main{height:auto}
+ #kp-print[data-kind=envelope] .kp-preview{min-height:340px;height:65dvh}
+ #kp-print[data-kind=envelope].zoomed .kp-preview{min-height:260px;height:100%}
+ #kp-print[data-kind=envelope] .kp-actions{gap:5px;padding-inline:10px}
+ #kp-print[data-kind=envelope] .kp-actions button{min-height:40px;padding:7px 8px;font-size:13px}
+ #kp-print[data-kind=envelope] #kp-print-now{min-width:68px;min-height:40px;font-size:14px}
+ #kp-print[data-kind=envelope] #kp-download{min-height:40px;padding:7px 8px;font-size:13px}
+}
+@media(max-width:365px){
+ #kp-print[data-kind=envelope] .kp-actions button,#kp-print[data-kind=envelope] #kp-download{padding-inline:5px;font-size:12px}
+ #kp-print[data-kind=envelope] #kp-print-now{min-width:55px}
+ #kp-print[data-kind=envelope] .env-sizes{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+ #kp-print[data-kind=envelope] .env-row{gap:6px}
+ #kp-print[data-kind=envelope] .env-row select{padding-inline:5px 22px;font-size:14px}
+}

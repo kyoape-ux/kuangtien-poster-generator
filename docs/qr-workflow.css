@@ -1,0 +1,248 @@
+/* QR 頁面用原有欄位及同一組下載按鈕。 */
+#pg-qr.qr-workflow {
+  --qr-ink:#183655;
+  --qr-muted:#506a7f;
+  --qr-accent:#00756e;
+  --qr-line:#d9e4eb;
+  --qr-edge:min(340px,max(140px,calc(100dvh - 400px)),calc(100vw - 396px));
+  color:var(--qr-ink);
+}
+#pg-qr.qr-workflow :is(button,summary,input,select,textarea):focus-visible {
+  outline:3px solid #0b8a84;
+  outline-offset:2px;
+}
+.qr-workflow #qr-left {min-height:0;overflow:hidden!important;padding:0!important}
+.qr-workflow #qr-fields {
+  flex:1;
+  min-width:0;
+  display:block;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:20px 18px;
+}
+.qr-workflow #qr-types {gap:7px!important;margin-bottom:19px!important}
+.qr-workflow #qr-fields .qr-sec-title {
+  color:var(--qr-ink);
+  font-size:14px;
+  margin-bottom:9px;
+  letter-spacing:0;
+}
+.qr-workflow #qr-fields .qr-sec-title::before {display:none}
+.qr-workflow #qr-types button {
+  color:#38556f;
+  font-size:14px;
+  font-weight:600;
+  min-height:42px;
+  padding:7px 4px;
+  border-radius:9px;
+  border:1px solid var(--qr-line);
+  justify-content:center;
+  gap:3px;
+}
+.qr-workflow #qr-types button svg {width:16px;height:16px}
+.qr-workflow #qr-types button:hover {color:#075a56;background:#eef8f7}
+.qr-workflow #qr-types button.on {background:#e1f4f1;color:#00645e;border-color:var(--qr-accent)}
+.qr-workflow #qr-fields :is(.inp,.hex-inp) {
+  padding:9px 10px;
+  min-height:40px;
+  background:white;
+  border:1px solid #b8cdd9;
+  color:var(--qr-ink);
+  border-radius:9px;
+  font-size:15px!important;
+  line-height:1.5;
+}
+.qr-workflow #qr-fields :is(.inp,.hex-inp):disabled {background:#f1f5f8;color:#6d8394}
+.qr-workflow #qr-fields .hex-inp {width:105px!important}
+.qr-workflow #qr-fields #qri-url {min-height:88px;overflow-wrap:anywhere}
+.qr-workflow #qr-fields #qri-url[aria-invalid=true] {border-color:#b95331}
+.qr-workflow #qr-fields [id^=qr-form-]>div:not(.qr-sec-title) {font-size:13px!important;color:var(--qr-muted)!important}
+.qr-workflow #qr-url-help,.qr-workflow #qr-format-help {
+  font-size:13px;
+  line-height:1.6;
+  color:var(--qr-muted);
+}
+.qr-workflow #qr-url-help {margin-top:5px}
+.qr-workflow #qr-fields details {border-top:1px solid var(--qr-line)}
+.qr-workflow #qr-appearance {margin-top:20px}
+.qr-workflow #qr-branding {border-bottom:1px solid var(--qr-line)}
+.qr-workflow #qr-fields summary {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 4px;
+  color:var(--qr-ink);
+  cursor:pointer;
+  list-style:none;
+  font-size:14px;
+  font-weight:650;
+}
+.qr-workflow #qr-fields summary::-webkit-details-marker {display:none}
+.qr-workflow #qr-fields summary span {margin-left:auto;color:var(--qr-muted);font-size:13px;font-weight:500}
+.qr-workflow #qr-fields summary::after {
+  content:'';
+  width:7px;
+  height:7px;
+  border-right:1.5px solid;
+  border-bottom:1.5px solid;
+  transform:rotate(45deg) translate(-1px,-1px);
+}
+.qr-workflow #qr-fields details[open] summary::after {transform:rotate(225deg) translate(-1px,-1px)}
+.qr-workflow #qr-fields details[open] summary,.qr-workflow #qr-fields summary:hover {color:var(--qr-accent)}
+.qr-workflow #qr-fields details>div {padding:0 4px 9px}
+.qr-workflow #qr-fields .inp-row {min-height:35px;flex-wrap:wrap}
+.qr-workflow #qr-fields .inp-label {min-width:68px;color:#37546d;font-size:13px}
+.qr-workflow #qr-fields input[type=color] {width:44px!important;height:36px!important}
+.qr-workflow #qr-fields .stp input {height:34px;font-size:14px}
+.qr-workflow #qr-fields .stp .u {color:var(--qr-muted);font-size:12px}
+.qr-workflow #qr-logo-choices button {
+  color:#075a56;
+  background:#e7f5f4;
+  border-color:#b2d9d4;
+  min-height:38px;
+  border-radius:8px;
+  padding:7px;
+  font-size:13px!important;
+}
+.qr-workflow #qr-logo-choices button:last-child {color:#47687c;background:white;border-color:var(--qr-line)}
+.qr-workflow #qr-logo-choices button:disabled {opacity:.45;cursor:default}
+.qr-workflow #qr-logo-status {overflow-wrap:anywhere;font-size:13px!important;color:var(--qr-muted)!important}
+
+/* 輸入時只更新結果，無須在表單和預覽之間尋找下載操作。 */
+.qr-workflow #qr-center {
+  min-width:0;
+  min-height:0;
+  justify-content:safe center!important;
+  padding:14px!important;
+  background:#f1f5f8!important;
+}
+.qr-workflow #qr-preview-box {
+  width:min(100%,460px);
+  max-height:none!important;
+  min-width:0;
+  flex-shrink:0;
+  border-radius:16px!important;
+  background:white;
+  padding:22px!important;
+  gap:13px!important;
+  border:1px solid var(--qr-line);
+  box-shadow:0 4px 18px #1836550c!important;
+}
+.qr-workflow #qr-preview-header {
+  display:flex!important;
+  width:100%;
+  align-items:center;
+  color:var(--qr-ink)!important;
+  gap:8px;
+  font-size:16px!important;
+  letter-spacing:0!important;
+}
+.qr-workflow #qr-preview-state {
+  margin-left:auto;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  color:var(--qr-muted);
+  background:#eff4f7;
+  white-space:nowrap;
+}
+.qr-workflow[data-qr-phase=ready] #qr-preview-state {background:#e1f4f1;color:#00645e}
+.qr-workflow[data-qr-phase=error] #qr-preview-state {background:#fff0e9;color:#9e381b}
+.qr-workflow #qr-retry {font-size:13px!important;padding:5px 8px!important;color:#00645e;background:white;border-color:#b2d9d4;border-radius:7px}
+.qr-workflow #qr-retry[hidden] {display:none!important}
+.qr-workflow #qr-preview-wrap {
+  min-width:0!important;
+  min-height:0!important;
+  flex-shrink:0;
+  padding:10px!important;
+  background:#f3f7f9!important;
+}
+.qr-workflow #qr-preview-img,.qr-workflow #qr-placeholder {
+  width:var(--qr-edge)!important;
+  height:var(--qr-edge)!important;
+  max-width:100%!important;
+  object-fit:contain;
+}
+.qr-workflow #qr-preview-img {outline:1px dashed #91aabb!important;image-rendering:pixelated}
+.qr-workflow #qr-placeholder {color:var(--qr-muted)!important;text-align:center;border:1px dashed #bdd0da!important}
+.qr-workflow #qr-placeholder svg {color:#58958f!important;width:54px;height:54px}
+.qr-workflow #qr-preview-meta {width:100%;min-width:0;display:grid;gap:5px}
+.qr-workflow #qr-info,.qr-workflow #qr-target {
+  line-height:1.5;
+  text-align:center!important;
+  font-size:13px!important;
+  overflow-wrap:anywhere;
+  color:var(--qr-muted)!important;
+}
+.qr-workflow #qr-target {max-height:4.5em;font-weight:600;color:var(--qr-ink)!important}
+.qr-workflow[data-qr-phase=error] #qr-info {color:#9e381b!important}
+.qr-workflow #qr-export {width:100%;padding:14px 0 0!important;border-color:var(--qr-line)!important;text-align:center}
+.qr-workflow #qr-export>div {gap:10px!important}
+.qr-workflow #qr-export button {
+  font-size:14px;
+  min-height:44px;
+  padding:8px;
+  color:#05635e;
+  background:white;
+  border-color:#91c6bf;
+  border-radius:10px;
+}
+.qr-workflow #qr-export button svg {width:16px;height:16px}
+.qr-workflow #qr-export #qr-download-png {background:var(--qr-accent);border-color:var(--qr-accent);color:white}
+.qr-workflow #qr-export button:hover:enabled {background:#eaf7f5}
+.qr-workflow #qr-export #qr-download-png:hover:enabled {background:#005b56}
+
+@media(min-width:901px){
+  .qr-workflow #qr-left {width:clamp(332px,29vw,400px)!important}
+  .qr-workflow #qr-fields {padding:24px}
+}
+@media(max-width:900px) {
+  .qr-workflow #qr-fields {padding:14px}
+  .qr-workflow #qr-preview-box {padding:12px!important;gap:9px!important}
+  .qr-workflow #qr-fields :is(.inp,.hex-inp) {font-size:16px!important}
+  .qr-workflow #qr-export button {font-size:13px;padding:6px}
+  .qr-workflow #qr-format-help {font-size:12px}
+}
+@media(max-height:610px) {
+  .qr-workflow #qr-format-help {display:none}
+  .qr-workflow #qr-preview-box {padding:10px!important;gap:6px!important}
+  .qr-workflow #qr-center {padding:7px!important}
+  .qr-workflow #qr-export {padding-top:6px!important}
+  .qr-workflow #qr-target {max-height:3em}
+}
+@media(max-height:480px) and (min-width:500px) {
+  #pg-qr.qr-workflow {--qr-edge:min(160px,max(80px,calc(100dvh - 272px)),calc(100vw - 360px))}
+  .qr-workflow #qr-preview-header {display:none!important}
+  .qr-workflow #qr-target,.qr-workflow #qr-info {font-size:12px!important}
+  .qr-workflow #qr-target {max-height:1.5em}
+  .qr-workflow #qr-export>div {gap:5px!important}
+  .qr-workflow #qr-export button {font-size:12px;min-height:36px;padding:5px}
+  .qr-workflow #qr-export button svg {display:none}
+}
+@media(max-width:680px) and (min-height:481px),(max-width:499px) {
+  #pg-qr.qr-workflow {--qr-edge:min(40vw,182px,max(80px,calc(43dvh - 134px)))}
+  .qr-workflow #qr-center {flex-basis:min(43%,calc(40vw + 138px))!important;padding:7px!important}
+  .qr-workflow #qr-preview-box {
+    display:grid!important;
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-rows:auto 1fr auto!important;
+    align-items:center;
+    padding:9px!important;
+    gap:6px 10px!important;
+  }
+  .qr-workflow #qr-preview-header {grid-area:1/2/2/3;font-size:0!important;gap:6px}
+  .qr-workflow #qr-preview-state {margin:0;padding:4px 8px}
+  .qr-workflow #qr-retry {font-size:12px!important;padding:4px 6px!important}
+  .qr-workflow #qr-preview-wrap {grid-area:1/1/3/2;padding:5px!important}
+  .qr-workflow #qr-placeholder {font-size:0!important;border:none!important}
+  .qr-workflow #qr-placeholder svg {display:block;width:40px;height:40px}
+  .qr-workflow #qr-preview-meta {grid-area:2/2/3/3;align-self:start;max-height:calc(var(--qr-edge) - 18px);overflow:auto}
+  .qr-workflow #qr-info,.qr-workflow #qr-target {font-size:12px!important;text-align:left!important}
+  .qr-workflow #qr-target {max-height:3em}
+  .qr-workflow #qr-export {grid-area:3/1/4/3;padding-top:7px!important}
+  .qr-workflow #qr-format-help {display:none}
+  .qr-workflow #qr-types {margin-bottom:12px!important}
+  .qr-workflow #qr-types button {min-height:38px}
+  .qr-workflow #qr-fields #qri-url {min-height:64px}
+  .qr-workflow #qr-fields {padding:10px 14px 20px}
+}

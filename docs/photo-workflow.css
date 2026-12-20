@@ -1,0 +1,242 @@
+/* 相片工具沿用現有畫布及編輯控制，桌面版也保留窄螢幕的操作捷徑。 */
+body:is([data-tool=ie],[data-tool=wm],[data-tool=collage]) {
+  --photo-ink:#183655;
+  --photo-sub:#4e667a;
+  --photo-action:#00756e;
+  --photo-tint:#e5f5f3;
+  --photo-edge:#d9e4eb;
+  --photo-bg:#f1f5f8;
+}
+:is(#pg-ie,#ie-area,#pg-wm,#wm-mobile-preview,#cl-controls) .btn {
+  border-radius:9px;
+}
+:is(#pg-ie,#ie-area,#pg-wm,#wm-mobile-preview,#cl-controls) .btn-ghost {
+  color:var(--photo-ink);
+  background:white;
+  border-color:#c9dbe4;
+}
+:is(#pg-ie,#ie-area,#pg-wm,#wm-mobile-preview,#cl-controls) .btn-ghost:hover:enabled {
+  background:#edf6f7;
+  border-color:#8cbebf;
+}
+:is(#pg-ie,#ie-area,#pg-wm,#wm-mobile-preview,#cl-controls) :is(button,[role=button]):focus-visible {
+  outline:3px solid #0b8a84;
+  outline-offset:1px;
+}
+:is(#pg-ie,#ie-area,#pg-wm,#wm-mobile-preview,#cl-controls) button:disabled {
+  cursor:default;
+  opacity:.47;
+  filter:none;
+  box-shadow:none;
+  transform:none;
+}
+#ie-upload-hint #ie-mobile-open,#wm-start #wm-open-photos,
+#pg-ie .btn-full:is(.btn-green,.btn-blue,.btn-purple),#pg-wm .btn-full.btn-purple,
+#pg-wm #wm-download,#cl-actions button:last-child {
+  color:white;
+  background:var(--photo-action);
+  border-color:var(--photo-action);
+}
+#ie-upload-hint #ie-mobile-open:hover,#wm-start #wm-open-photos:hover,
+#pg-ie .btn-full:is(.btn-green,.btn-blue,.btn-purple):enabled:hover,#pg-wm .btn-full.btn-purple:hover,
+#pg-wm #wm-download:enabled:hover,#cl-actions button:last-child:enabled:hover {
+  background:#005d57;
+}
+#pg-wm :is(#wm-preview-all,.btn-full.btn-teal),#cl-actions button:first-child,
+#ie-upload-hint #ie-open-batch,#ie-zoom-bar #ie-to-poster {
+  background:var(--photo-tint);
+  color:#075a56;
+  border-color:#a5d6ce;
+}
+#ie-upload-hint #ie-open-batch:hover,#cl-actions button:first-child:hover,
+#pg-wm :is(#wm-preview-all,.btn-full.btn-teal):enabled:hover,#ie-zoom-bar #ie-to-poster:enabled:hover {
+  background:#d3eeeb;
+}
+body[data-tool=ie] #ie-viewport,body[data-tool=wm] #wm-mobile-preview,
+body[data-tool=collage] #cl-preview {
+  background:var(--photo-bg)!important;
+}
+
+/* 修圖的原有捷徑會捲動至實際工具位置。 */
+#ie-open-batch {display:none}
+#pg-ie.no-batch :is(#ie-batch-list,#ie-batch-count,#ie-batch-count + div,#ie-batch-to-poster) {display:none!important}
+#pg-ie.no-batch button[onclick="ieBatchClear()"] {display:none}
+#pg-ie :is(#ie-batch-count,#ie-dpi-hint) {font-size:12px!important;color:var(--photo-sub)!important}
+#ie-area.ie-dragover #ie-viewport {background:#d8f4ed!important}
+
+/* 浮水印預覽的空白畫面與照片共用空間，無需改變既有畫布寬度。 */
+body[data-tool=wm] #wm-mobile-preview {position:relative;min-width:0}
+#wm-start {display:none}
+#wm-mobile-preview:has(#wm-start):has(#wm-pager[hidden]) #wm-sample {visibility:hidden}
+#wm-mobile-preview:has(#wm-pager[hidden]) #wm-start {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  position:absolute;
+  inset:0;
+  margin:auto;
+  max-width:calc(100% - 28px);
+  width:460px;
+  height:max-content;
+  text-align:center;
+  color:var(--photo-ink);
+}
+#wm-start h2 {font-size:16px;line-height:1.5;margin-bottom:10px}
+#wm-open-photos {font-size:14px;min-height:42px;padding-inline:22px}
+#wm-start svg,#wm-start p {display:none}
+#pg-wm.on {display:flex;flex-direction:column}
+#pg-wm #wm-count {font-size:12px;color:var(--photo-sub)}
+#pg-wm #wm-queue:empty,#pg-wm button[onclick="clearWmImgs()"]:disabled {display:none}
+#pg-wm #wm-export-area {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:stretch;
+  gap:8px;
+  background:white;
+  border-top:1px solid var(--photo-edge);
+  padding:10px 14px 12px!important;
+}
+#wm-export-area #wm-next-step {grid-column:1/-1}
+#wm-export-area>div {margin-top:0!important;grid-column:1;grid-row:2}
+#wm-export-area #wm-download {grid-column:2;grid-row:2}
+#pg-wm #wm-export-area .btn {min-height:39px;height:100%;padding-inline:5px;font-size:13px}
+#wm-next-step,#cl-workflow-status {color:var(--photo-sub);line-height:1.55;font-size:13px}
+#pg-wm .slot-name {font-size:13px;cursor:pointer}
+#pg-wm .slot-body>div:last-child {flex-direction:column}
+#pg-wm .slot-body>div:last-child>div {width:100%;min-width:0}
+#pg-wm .pc-grid {width:100%;gap:4px}
+#pg-wm .pc-row .pc {
+  flex:1;
+  height:34px;
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:600;
+  background:white;
+  color:var(--photo-sub);
+  border-radius:7px;
+  border-color:#cddce3;
+}
+#pg-wm .pc-row .pc:hover {background:var(--photo-tint)}
+#pg-wm .pc-row .pc.on {color:white;background:var(--photo-action);border-color:var(--photo-action)}
+#pg-wm .pc-row:nth-child(2) {display:none}
+#pg-wm .pc-row .pc[aria-label]::before {content:attr(aria-label)!important}
+#pg-wm .slot-body [onclick^="loadPresetLogo"] {height:42px!important;width:74px!important}
+#pg-wm .slot-body .inp-row>.inp-label {font-size:12px;color:var(--photo-sub)}
+
+/* 拼貼與證件照共用狀態及快捷列，畫布保留點選空格及拖曳操作。 */
+#cl-workflow-status {margin-top:10px}
+#cl-controls .cl-chip.on,#cl-controls .cl-num.on {
+  color:white;
+  border-color:var(--photo-action);
+  background:var(--photo-action);
+}
+#cl-controls .cl-lay.on {border-color:var(--photo-action);box-shadow:0 0 0 2px #00756e24}
+#cl-controls .cl-lay.on rect {fill:#76bdb6}
+#cl-controls .cl-lay:hover,#cl-controls .cl-chip:hover {border-color:var(--photo-action)}
+#cl-controls #cl-pending:not(:empty) {
+  padding:9px 11px;
+  border-radius:9px;
+  background:#fff5df;
+  color:#704508!important;
+}
+#cl-controls #cl-pending button {margin-left:4px}
+#cl-controls #cl-dim-info {font-size:12px!important;color:var(--photo-sub)!important}
+#cl-controls #cl-count {display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))}
+#cl-controls #cl-count .cl-num {width:100%;min-width:0}
+#cl-controls #cl-layouts {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+
+@media(min-width:901px){
+  body:is([data-tool=ie],[data-tool=wm]) #sb-scroll {padding-top:0}
+  :is(#pg-ie,#pg-wm) .sec-title,#cl-controls .cl-st {font-size:13px;color:var(--photo-ink);letter-spacing:.3px}
+  :is(#pg-ie,#pg-wm,#cl-controls) .btn {min-height:34px;font-size:12px}
+  :is(#pg-ie,#pg-wm,#cl-controls) .btn-full {min-height:37px;font-size:13px}
+  :is(#pg-ie,#pg-wm) .inp-row {flex-wrap:wrap}
+  #ie-area #ie-zoom-bar:not(:has(#ie-to-poster:not([hidden]))) {display:none!important}
+  #ie-zoom-bar .btn {min-height:34px;font-size:13px}
+  #ie-viewport {align-items:safe center!important;justify-content:safe center!important}
+  #ie-viewport>div {flex-shrink:0}
+  #ie-viewport>div:has(#ie-upload-hint:not([style*="none"])) {max-width:100%}
+  #ie-upload-hint,#wm-mobile-preview:has(#wm-pager[hidden]) #wm-start {
+    width:460px;
+    max-width:100%;
+    padding:36px 24px;
+    background:white;
+    border:1px solid var(--photo-edge);
+    border-radius:14px;
+    box-shadow:0 5px 18px #142e4e08;
+  }
+  #ie-upload-hint>svg,#wm-start svg {display:inline-block;color:#197b77!important;width:46px;height:46px}
+  #ie-upload-hint>div:first-of-type,#wm-start h2 {font-size:19px;color:var(--photo-ink);font-weight:700;margin-bottom:16px}
+  #ie-upload-hint .btn {display:inline-flex;min-height:42px;padding-inline:22px;font-size:14px}
+  #ie-upload-hint #ie-open-batch {margin-left:9px}
+  #ie-upload-hint>div:last-child,#wm-start p {
+    display:block;
+    margin-top:14px!important;
+    color:var(--photo-sub)!important;
+    font-size:13px!important;
+    line-height:1.65;
+  }
+  #pg-ie:has(#ie-controls[style*="block"]) #ie-tools-nav {
+    position:sticky;
+    top:0;
+    z-index:4;
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:3px;
+    padding:9px;
+    border-bottom:1px solid var(--photo-edge);
+    background:white;
+  }
+  #ie-tools-nav button {
+    min-height:35px;
+    border:0;
+    color:var(--photo-ink);
+    border-radius:8px;
+    background:var(--photo-bg);
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  #ie-tools-nav button:is(:focus,:hover) {background:var(--photo-tint);color:#065c57}
+  #ie-tools-nav button:last-child {background:var(--photo-action);color:white}
+  #ie-area #ie-size-lbl {font-size:13px;color:var(--photo-sub)}
+
+  body[data-tool=wm] #wm-mobile-preview {display:flex;flex-direction:column;align-items:stretch;flex:1;min-height:0}
+  #wm-sample {display:flex;align-items:center;justify-content:center;flex:1;min-height:0;padding:24px;overflow:hidden}
+  #wm-sample canvas {max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 3px 16px #1636551f}
+  #wm-pager:not([hidden]) {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:9px 18px;
+    background:white;
+    border-top:1px solid var(--photo-edge);
+    color:var(--photo-ink);
+    font-size:14px;
+  }
+  #wm-pager button {font-size:22px;width:42px;height:36px}
+  #pg-wm #wm-export-area {position:sticky;bottom:0;z-index:2}
+  #pg-wm .slot-body .inp-row input[type=number] {min-height:29px}
+  #cl-controls :is(.cl-chip,.cl-rg) {font-size:13px}
+  #cl-controls .cl-chip {display:grid;place-items:center;min-height:34px}
+  #cl-controls .cl-num {height:34px}
+  #cl-actions {
+    display:grid;
+    grid-template-columns:1fr 36px 36px 1fr;
+    gap:5px;
+    position:sticky;
+    top:-16px;
+    padding:9px 0;
+    z-index:2;
+    background:white;
+    border-bottom:1px solid var(--photo-edge);
+  }
+  #cl-controls #cl-actions button {min-height:38px;padding:6px 4px;font-size:13px}
+  #cl-controls #cl-actions .btn-ghost {font-size:18px}
+  #cl-panel-id>.btn-purple,#cl-panel-collage>.btn-purple,#cl-controls>.btn-green {display:none}
+}
+@media(max-height:430px) {
+  #wm-start h2 {display:none}
+}
