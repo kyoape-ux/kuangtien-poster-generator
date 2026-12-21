@@ -57,7 +57,6 @@ const layoutCatalog=(()=>{
   }
   const normalize=q=>q.normalize('NFKC').trim().toLowerCase().replace(/[×＊*]/g,'x').replace(/\s*x\s*(?=\d)/g,'x');
   function renderHome(groups){
-    const tv=groups.common.filter(t=>television.includes(t.id));
     // 首頁與表單沿用同一份範本，當公版被更新或隱藏時同步刷新預覽。
     const items=new Map([...groups.common,...groups.invites].map(t=>[t.id,t]));
     const previews=(id,entries)=>{
@@ -68,18 +67,14 @@ const layoutCatalog=(()=>{
         return sample;
       }));
     };
-    previews('home-tv',tv);
+    previews('home-broadcast',television.map(id=>items.get(id)).filter(Boolean));
     previews('home-a2',groups.common.filter(t=>t.id==='a2'));
     previews('home-invitations',invitations.map(id=>items.get(id)).filter(Boolean));
     for(const button of byId('home-sections').querySelectorAll('[data-tpl]')){
-      const item=button.id==='home-tv'?tv[0]:items.get(button.dataset.tpl);
+      const item=items.get(button.dataset.tpl);
       button.toggleAttribute('data-unavailable',!item);
       button.disabled=!item;
       button.onclick=item?()=>launch(item,true):null;
-      if(button.id==='home-tv'&&item){
-        button.dataset.tpl=item.id;
-        button.querySelector('small').textContent=tv.length===2?'歡迎圖卡 · 橫式與直式':item.w+' × '+item.h+' px';
-      }
     }
     byId('home-offline').hidden=!!TEMPLATES.length;
     byId('pg-home').dispatchEvent(new Event('catalog-ready'));

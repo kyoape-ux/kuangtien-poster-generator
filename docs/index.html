@@ -39,43 +39,8 @@
 html,body{height:100%;overflow:hidden;font-family:'Noto Sans TC',sans-serif,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji';font-size:13px;background:var(--g100);color:var(--g800);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 button,input,select,textarea{font-family:inherit;font-size:inherit}
 
-/* ── NAV ── */
-#nav{
-  height:44px;background:linear-gradient(100deg,#14253f 0%,#0f3a4c 100%);display:flex;align-items:center;
-  padding:0 12px;gap:2px;flex-shrink:0;user-select:none;overflow:hidden;
-}
-#nav .logo{color:#fff;font-weight:700;font-size:13px;margin-right:10px;white-space:nowrap;letter-spacing:.5px}
-/* 主功能 Tab：扁平無框，靠底部色條＋各功能專屬色區隔（視窗窄時自動只留圖示） */
-.ntab{
-  --tabc:#2DD4BF;
-  height:44px;padding:0 11px;border:none;border-top:3px solid transparent;border-bottom:3px solid transparent;
-  background:transparent;color:rgba(255,255,255,.72);
-  border-radius:0;cursor:pointer;font-size:12.5px;font-weight:600;transition:background .15s,color .15s;
-  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;
-}
-.ntab svg{width:13px;height:13px}
-.ntab:hover{background:rgba(255,255,255,.08);color:#fff}
-.ntab.on{background:rgba(255,255,255,.10);color:#fff;font-weight:700;border-bottom-color:var(--tabc);box-shadow:none}
-.ntab.on svg{color:var(--tabc)}
-#ntab-home{--tabc:#2DD4BF}
-#ntab-poster{--tabc:#8B9CFF}
-#ntab-ie{--tabc:#38D3EE}
-#ntab-wm{--tabc:#6FAAFF}
-#ntab-qr{--tabc:#34D399}
-#ntab-res{--tabc:#E0A878}
-#ntab-collage{--tabc:#FFD166}
-/* 右側工具鈕（復原/重做/儲存/開啟/須知）：小一號的輕量鈕 */
-.ntab-act{height:30px;padding:0 9px;border:1px solid rgba(255,255,255,.16);border-radius:7px;font-size:11.5px;color:rgba(255,255,255,.78);margin-left:2px}
-.ntab-act:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
-.ntab-act.plain{border-color:transparent}
-#nav .spacer{flex:1;min-width:8px}
-#nav .ver{color:rgba(255,255,255,.45);font-size:11px;white-space:nowrap}
-@media (max-width:1320px){#build-ts{display:none}}
-@media (max-width:1200px){.ntab-act .tl{display:none}.ntab-act{padding:0 8px}#nav .ver{display:none}}
-@media (max-width:1040px){.ntab .tl{display:none}.ntab{padding:0 10px}.ntab svg{width:15px;height:15px}#nav .logo span{display:none}}
-
 /* ── LAYOUT ── */
-#main{display:flex;height:calc(100vh - 44px - 24px);overflow:hidden}
+#main{display:flex;height:calc(100vh - var(--nav-height) - 24px);overflow:hidden}
 
 /* ── TEMPLATE PANEL (左欄) ── */
 #tpl-panel{
@@ -590,8 +555,6 @@ input[type=color]{width:32px;height:28px;border:none;border-radius:5px;cursor:po
 }
 .zip-progress-bar{height:100%;background:var(--blue);border-radius:2px;width:0%;transition:width .15s}
 
-/* ── NAV TABS: 已在上面 .ntab.on 統一處理 ── */
-
 /* ── 素材資源面板 ── */
 #pg-res{display:none;flex-direction:column;padding:0;overflow-y:auto;}
 .res-section-title{
@@ -979,16 +942,35 @@ body.tool-pan #cscroll:active{cursor:grabbing}
 </style>
 <link rel="stylesheet" href="./office-print.css">
 <link rel="stylesheet" href="./office-envelope.css">
+<link rel="stylesheet" href="./navigation.css?v=3.11">
 </head>
-<body>
+<body class="on-home">
 
 <!-- NAV -->
-<div id="nav">
-  <button class="logo" aria-label="美編小助手首頁" style="display:flex;align-items:center;gap:8px;padding:0 4px;cursor:pointer" onclick="switchTab('home',document.getElementById('ntab-home'))" title="回首頁">
-    <img alt="光田綜合醫院" src="./logos/logo-h-white.png" style="height:28px;object-fit:contain;flex-shrink:0" onerror="this.style.display='none'">
-    <span style="font-size:12px;font-weight:600;white-space:nowrap;letter-spacing:.3px">美編小助手</span>
+<header id="nav">
+  <button class="logo" aria-label="美編小助手首頁" onclick="switchTab('home',document.getElementById('ntab-home'))" title="回首頁">
+    <img alt="光田綜合醫院" src="./logos/logo-h-white.png" width="2000" height="345" fetchpriority="high" onerror="this.style.display='none'">
+    <span class="nav-divider" aria-hidden="true"></span>
+    <svg class="nav-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <defs><linearGradient id="nav-ink" x1="0" y1="0" x2="1" y2="0.8">
+        <stop stop-color="#b1fbe0"/><stop offset=".52" stop-color="#50e3c6"/><stop offset="1" stop-color="#36abf8"/>
+      </linearGradient></defs>
+      <g stroke="url(#nav-ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4">
+        <path d="M13.5 23.5 27.7 5.7a4.7 4.7 0 0 1 6.7 6.6L16.6 26.5"/>
+        <path d="M16.6 26.5c1.8 8.1-8.2 9.4-14 8.1 5.6-2.7 1.2-10.7 10.9-11.1Z"/>
+      </g>
+      <path d="M9 3c1.2 5 1.8 5.6 6.5 6.7C10.8 11 10.2 11.5 9 16.4 7.8 11.5 7.2 11 2.5 9.7 7.2 8.6 7.8 8 9 3Z" fill="#adf6df"/>
+    </svg>
+    <span>美編小助手</span>
   </button>
-  <button class="ntab on" title="回首頁" onclick="switchTab('home',this)" id="ntab-home"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M2 7l6-5 6 5v6a1 1 0 01-1 1h-3v-4H6v4H3a1 1 0 01-1-1z"/></svg> <span class="tl">首頁</span></button>
+  <nav id="hub-filters" aria-label="依工作篩選功能">
+    <button data-filter="all" aria-pressed="true">全部功能</button>
+    <button data-filter="gallery" aria-pressed="false">院內公版</button>
+    <button data-filter="design" aria-pressed="false">設計與編輯</button>
+    <button data-filter="print" aria-pressed="false">辦公室列印</button>
+    <button data-filter="projects" aria-pressed="false">素材與專案</button>
+  </nav>
+  <button class="ntab on" title="回首頁" onclick="switchTab('home',this)" id="ntab-home" aria-current="page"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M2 7l6-5 6 5v6a1 1 0 01-1 1h-3v-4H6v4H3a1 1 0 01-1-1z"/></svg> <span class="tl">首頁</span></button>
   <button class="ntab" onclick="switchTab('poster',this)" id="ntab-poster" title="海報編輯"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><rect x="2" y="2" width="12" height="12" rx="1.5"/><path d="M2 6h12M2 10h7M6 6v6"/></svg> <span class="tl">海報編輯</span></button>
   <button class="ntab" onclick="switchTab('ie',this)" id="ntab-ie" title="圖片編輯"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><rect x="1" y="3" width="14" height="10" rx="1.5"/><path d="M1 9.5l4-3 3 2.5 2-1.5 5 4.5"/><circle cx="11.5" cy="7" r="1.3" fill="currentColor" stroke="none"/></svg> <span class="tl">圖片編輯</span></button>
   <button class="ntab" onclick="switchTab('wm',this)" id="ntab-wm" title="批次浮水印"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M1 9l7-4 7 4-7 4-7-4z"/><path d="M1 6l7-4 7 4"/></svg> <span class="tl">批次浮水印</span></button>
@@ -996,21 +978,27 @@ body.tool-pan #cscroll:active{cursor:grabbing}
   <button class="ntab" onclick="switchTab('res',this)" id="ntab-res" title="素材資源"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M7 9a3 3 0 004.5.4l2-2a3 3 0 00-4.2-4.2l-1.2 1.2"/><path d="M9 7a3 3 0 00-4.5-.4l-2 2a3 3 0 004.2 4.2l1.2-1.2"/></svg> <span class="tl">素材資源</span></button>
   <button class="ntab" onclick="switchTab('collage',this)" id="ntab-collage" title="拼貼"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><rect x="1.5" y="1.5" width="6" height="6" rx="1"/><rect x="8.5" y="1.5" width="6" height="6" rx="1"/><rect x="1.5" y="8.5" width="6" height="6" rx="1"/><rect x="8.5" y="8.5" width="6" height="6" rx="1"/></svg> <span class="tl">拼貼</span></button>
   <div class="spacer"></div>
+  <div class="nav-search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input id="home-search" type="search" aria-label="搜尋功能" aria-keyshortcuts="Meta+K Control+K" autocomplete="off" maxlength="80" placeholder="搜尋功能" aria-controls="home-sections" enterkeyhint="search">
+    <kbd aria-hidden="true">⌘ K</kbd>
+    <button id="home-reset" hidden aria-label="清除搜尋"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
   <select id="nav-select" aria-label="切換工具" onchange="this.value==='help'?(showTos(),this.value=S.tab):switchTab(this.value,document.getElementById('ntab-'+this.value))">
     <option value="poster">海報編輯</option><option value="ie">圖片編輯</option>
     <option value="wm">批次浮水印</option><option value="qr">QR 碼</option>
     <option value="collage">相片拼貼</option><option value="res">素材資源</option>
     <option value="help">使用須知</option>
   </select>
-  <button class="ntab ntab-act" id="btn-undo" onclick="undo()" title="復原 Ctrl+Z" style="opacity:.4;cursor:not-allowed"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M2 6h8a4 4 0 010 8"/><path d="M5 3L2 6l3 3"/></svg> <span class="tl">復原</span></button>
-  <button class="ntab ntab-act" id="btn-redo" onclick="redo()" title="重做 Ctrl+Y" style="opacity:.4;cursor:not-allowed"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M14 6H6a4 4 0 000 8"/><path d="M11 3l3 3-3 3"/></svg> <span class="tl">重做</span></button>
+  <button class="ntab ntab-act" id="btn-undo" aria-label="復原" onclick="undo()" title="復原 Ctrl+Z" style="opacity:.4;cursor:not-allowed"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M2 6h8a4 4 0 010 8"/><path d="M5 3L2 6l3 3"/></svg> <span class="tl">復原</span></button>
+  <button class="ntab ntab-act" id="btn-redo" aria-label="重做" onclick="redo()" title="重做 Ctrl+Y" style="opacity:.4;cursor:not-allowed"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M14 6H6a4 4 0 000 8"/><path d="M11 3l3 3-3 3"/></svg> <span class="tl">重做</span></button>
   <button class="ntab ntab-act" id="nav-save" aria-label="儲存專案" onclick="saveProject()" title="儲存為 .ktposter 專案檔（可再次開啟繼續編輯）"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M3 2h8l3 3v9a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/><rect x="5" y="2" width="5" height="3.5" rx=".5"/><rect x="4" y="9" width="8" height="5" rx=".5"/></svg> <span class="tl">儲存專案</span></button>
   <button class="ntab ntab-act" id="nav-open" aria-label="開啟專案" onclick="document.getElementById('proj-load-inp').click()" title="開啟 .ktposter 專案檔"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M2 5a1 1 0 011-1h3l1.5 2H13a1 1 0 011 1v6a1 1 0 01-1 1H3a1 1 0 01-1-1V5z"/></svg> <span class="tl">開啟專案</span></button>
   <input type="file" id="proj-load-inp" accept=".ktposter,.json" style="display:none" onchange="loadProject(this)">
-  <button class="ntab ntab-act plain" onclick="showTos()" title="使用須知"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" style="flex-shrink:0"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.5v4M8 5.5v.5"/></svg> <span class="tl">使用須知</span></button>
-  <span class="ver" style="margin-left:6px">v3.10</span>
-  <span id="build-ts" style="font-size:11px;color:rgba(255,255,255,.45);margin-left:6px">updated: —</span>
-</div>
+  <button class="ntab ntab-act plain" onclick="showTos()" aria-label="使用須知" title="使用須知">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.85 2.85 0 1 1 4.4 2.4c-1 .65-1.6 1.1-1.6 2.3M12 16.8v.1"/></svg>
+  </button>
+</header>
 
 <div id="main">
 
@@ -1693,11 +1681,6 @@ body.tool-pan #cscroll:active{cursor:grabbing}
         <h1 id="home-title">今天要做什麼？</h1>
         <p>套用院內公版，或從空白畫布設計活動專屬版型。</p>
       </div>
-      <div class="hub-search" role="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0ZM15 15l6 6"/></svg>
-        <input id="home-search" type="search" aria-label="搜尋功能" autocomplete="off" maxlength="80" placeholder="搜尋功能，例如紅包、去背、邀請函" aria-controls="home-sections" enterkeyhint="search">
-        <button id="home-reset" hidden aria-label="清除搜尋"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
-      </div>
       <div class="hub-actions">
         <button id="home-open" class="hub-action" data-tool data-group="projects" data-keywords="ktposter 開啟歷史專案 舊檔 開檔 匯入 JSON 讀取" onclick="document.getElementById('proj-load-inp').click()">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 3h8v4M3 19l3-8h16l-3 8z"/></svg><b>開啟專案</b>
@@ -1708,13 +1691,6 @@ body.tool-pan #cscroll:active{cursor:grabbing}
       </div>
     </div>
     <div class="hub-choices">
-      <div id="hub-filters" role="group" aria-label="依工作篩選功能">
-        <button data-filter="all" aria-pressed="true">全部功能</button>
-        <button data-filter="gallery" aria-pressed="false">院內公版</button>
-        <button data-filter="design" aria-pressed="false">設計與編輯</button>
-        <button data-filter="print" aria-pressed="false">辦公室列印</button>
-        <button data-filter="projects" aria-pressed="false">素材與專案</button>
-      </div>
       <div id="home-history">
         <div class="hub-history-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6M12 7v5l3 2"/></svg>最近使用</div>
         <div id="recent-tools"></div>
@@ -1729,31 +1705,19 @@ body.tool-pan #cscroll:active{cursor:grabbing}
     <div id="hub-results" hidden><span id="home-count" role="status"></span><button id="home-all">顯示全部功能</button></div>
     <div id="home-empty" hidden>找不到符合的功能，請試試「公告」、「名片」或「拼貼」。</div>
     <div id="home-sections">
-      <section class="hub-section" id="home-gallery" aria-label="院內公版">
-        <button id="home-tv" class="hub-template" data-tool data-group="gallery" data-keywords="常用公版 電視牆 公播圖卡 迎賓 播放 螢幕 1920x1080 1080x1920" data-tpl="canva-h" disabled>
-          <span class="hub-caption"><b>公播電視圖卡</b><small>歡迎圖卡 · 橫式與直式</small><span class="hub-cta">填寫歡迎詞 →</span></span>
-          <span class="hub-preview" aria-hidden="true"></span>
-        </button>
-        <button id="home-a2" class="hub-template" data-tool data-group="gallery" data-keywords="常用公版 公告海報 佈告 印刷 420x594" data-tpl="a2" disabled>
-          <span class="hub-caption"><b>A2 公告</b><small>直式 · 420 × 594 mm</small><span class="hub-cta">填寫公告 →</span></span>
-          <span class="hub-preview" aria-hidden="true"></span>
-        </button>
-        <a id="home-ppt" class="hub-template" data-tool data-group="gallery" data-keywords="常用公版 母片 PowerPoint 投影片 簡報公版 PPT模板 16:9" href="./assets/ktgh-medical-master.pptx" download="115年光田醫院簡報公版-醫療永續版.pptx">
-          <span class="hub-caption"><b>PPT 簡報模板</b><small>醫療永續版 · 16:9</small><span class="hub-cta">下載 .pptx ↓</span></span>
-          <span class="hub-preview" aria-hidden="true"><img src="./assets/ktgh-master-cover.jpg" alt=""></span>
-        </a>
-      </section>
-      <section class="hub-section" id="home-design" aria-label="邀請函與設計工具">
-        <div id="home-invitations">
-          <div class="hub-invite-copy">
-            <h2>公版邀請函</h2>
-            <p>填寫講題或典禮流程，即時預覽。</p>
-            <div class="hub-invite-actions">
-              <button id="home-invite" class="hub-go" data-tool data-group="gallery" data-keywords="講題 時間 對象 講師 演講 邀請卡 公版邀請函" data-tpl="invite-speaker" disabled>
-                <b>講者邀請函</b>
+      <section class="hub-section" id="home-design" aria-label="公播圖卡與設計工具">
+        <div id="home-broadcast" class="hub-family" role="group" aria-labelledby="broadcast-title">
+          <div class="hub-broadcast-copy">
+            <h2 id="broadcast-title">公播電視圖卡</h2>
+            <p>填寫來訪單位，即時預覽歡迎圖卡。</p>
+            <div class="hub-broadcast-actions">
+              <button id="home-tv" class="hub-go" data-tool data-group="gallery" data-recent-label="橫式公播圖卡" data-keywords="常用公版 公播電視圖卡 電視牆 歡迎圖卡 迎賓 播放 螢幕 橫式圖卡 填寫歡迎詞 1920x1080" data-tpl="canva-h" disabled>
+                <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1.5" y="5.5" width="19" height="11" rx="1.5"/></svg>
+                <b>橫式</b><span>16:9</span>
               </button>
-              <button id="home-ceremony" class="hub-go" data-tool data-group="gallery" data-keywords="典禮流程 落款 活動邀請 開幕 邀請卡 公版邀請函" data-tpl="invite-ceremony" disabled>
-                <b>典禮邀請函</b>
+              <button id="home-tv-v" class="hub-go" data-tool data-group="gallery" data-recent-label="直式公播圖卡" data-keywords="常用公版 公播電視圖卡 電視牆 歡迎圖卡 迎賓 播放 螢幕 直式圖卡 填寫歡迎詞 1080x1920" data-tpl="canva-v" disabled>
+                <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="5.5" y="1.5" width="11" height="19" rx="1.5"/></svg>
+                <b>直式</b><span>9:16</span>
               </button>
             </div>
           </div>
@@ -1809,6 +1773,27 @@ body.tool-pan #cscroll:active{cursor:grabbing}
         <button id="home-canva" class="hub-shortcut" data-tool data-group="projects" data-keywords="Canva 品牌色 標誌 商標 共用素材 共編指南與品牌素材" onclick="canvaGuideOpen()">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.7A9.1 9.1 0 1 0 12 21a2 2 0 0 0 1.8-3c-1.2-2.1.5-3.6 2.4-3.3 1.8.3 3.2.5 4-.0ZM7.5 11a.65.65 0 1 0-1.3 0 .65.65 0 0 0 1.3 0ZM11 7a.65.65 0 1 0-1.3 0 .65.65 0 0 0 1.3 0ZM16.1 8a.65.65 0 1 0-1.3 0 .65.65 0 0 0 1.3 0Z"/></svg><span><b>Logo 與品牌資源</b><small>下載 Logo、色碼與共編指南</small></span>
         </button>
+      </section>
+      <section class="hub-section" id="home-gallery" aria-label="院內公版">
+        <button id="home-a2" class="hub-template" data-tool data-group="gallery" data-keywords="常用公版 公告海報 佈告 印刷 420x594" data-tpl="a2" disabled>
+          <span class="hub-caption"><b>A2 公告</b><small>直式 · 420 × 594 mm</small><span class="hub-cta">填寫公告 →</span></span>
+          <span class="hub-preview" aria-hidden="true"></span>
+        </button>
+        <a id="home-ppt" class="hub-template" data-tool data-group="gallery" data-keywords="常用公版 母片 PowerPoint 投影片 簡報公版 PPT模板 16:9" href="./assets/ktgh-medical-master.pptx" download="115年光田醫院簡報公版-醫療永續版.pptx">
+          <span class="hub-caption"><b>PPT 簡報模板</b><small>醫療永續版 · 16:9</small><span class="hub-cta">下載 .pptx ↓</span></span>
+          <span class="hub-preview" aria-hidden="true"><img src="./assets/ktgh-master-cover.jpg" alt=""></span>
+        </a>
+        <div id="home-invitations" class="hub-template hub-family" role="group" aria-labelledby="invitation-title">
+          <div class="hub-caption">
+            <h2 id="invitation-title">公版邀請函</h2>
+            <small>填寫講題或典禮流程</small>
+            <div class="hub-invite-actions">
+              <button id="home-invite" data-tool data-group="gallery" data-keywords="講題 時間 對象 講師 演講 邀請卡 公版邀請函" data-tpl="invite-speaker" disabled><b>講者邀請函</b></button>
+              <button id="home-ceremony" data-tool data-group="gallery" data-keywords="典禮流程 落款 活動邀請 開幕 邀請卡 公版邀請函" data-tpl="invite-ceremony" disabled><b>典禮邀請函</b></button>
+            </div>
+          </div>
+          <div class="hub-preview" aria-hidden="true"></div>
+        </div>
       </section>
     </div>
     <p id="home-offline" hidden>無法載入院內公版，請確認網路連線後重新整理。其他工具仍可使用。</p>
@@ -6684,8 +6669,11 @@ function switchTab(tab, btn){
   // 海報歷史只在海報頁操作，避免別的工具誤改原稿。
   for(const id of ['btn-undo','btn-redo']) document.getElementById(id).style.display=tab==='poster'?'':'none';
   document.body.classList.toggle('on-home', tab==='home'); // 首頁隱藏上方分頁列
-  document.querySelectorAll('.ntab').forEach(e=>e.classList.remove('on'));
-  if(btn) btn.classList.add('on');
+  document.querySelectorAll('#nav .ntab.on').forEach(e=>{
+    e.classList.remove('on');
+    e.removeAttribute('aria-current');
+  });
+  if(btn){btn.classList.add('on');btn.setAttribute('aria-current','page')}
   document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));
   if(tab!=='qr'&&tab!=='res'&&tab!=='collage'&&tab!=='home') document.getElementById('pg-'+tab).classList.add('on');
 
@@ -10539,11 +10527,6 @@ window.addEventListener('load', ()=>{
   initIeInput(); // 圖片編輯：拖曳/貼上載入
   enhanceRanges(); // 所有拉桿加數值步進器
   iePresetRender(); // 圖片編輯：風格預設清單
-  // 更新時間：自動抓 HTML 檔實際最後修改時間（部署後自動反映）
-  try{ const d=new Date(document.lastModified); const bt=document.getElementById('build-ts');
-    if(bt && !isNaN(d.getTime())){ const p=n=>String(n).padStart(2,'0');
-      bt.textContent=`updated: ${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
-  }catch(e){}
   // 預設進入首頁卡片頁
   switchTab('home', document.getElementById('ntab-home'));
 });
@@ -11194,7 +11177,7 @@ const Collage = {
     <!-- 頁籤二：操作手冊 -->
     <div id="tos-panel-guide" class="tos-body tos-panel" style="display:none">
 
-      <div class="guide-tip">按「院內公版」等分類可以篩選功能。也可輸入「紅包」、「母片」或「去背」搜尋全部功能。按 Esc 清除搜尋，選「全部功能」回到首頁完整畫面。「最近使用」會顯示最近開過的五個功能。清除紀錄會保留草稿。</div>
+      <div class="guide-tip">在首頁頂端選「院內公版」等分類可以篩選功能。按 ⌘ K 或 Ctrl+K 跳到搜尋欄，輸入「紅包」、「母片」或「去背」搜尋全部功能。按 Esc 清除搜尋，選「全部功能」回到首頁完整畫面。「最近使用」會顯示最近開過的五個功能。清除紀錄會保留草稿。</div>
       <!-- 1. 海報編輯 -->
       <div class="guide-section">
         <div class="guide-hd" onclick="toggleGuide(this)">
@@ -11315,7 +11298,7 @@ const Collage = {
   <span style="color:#d1d5db">|</span>
   <span onclick="showTos()" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.5v4M8 5.5v.5"/></svg> 使用須知</span>
   <span style="color:#d1d5db">|</span>
-  <span>v3.10</span>
+  <span>v3.11</span>
 </div>
 
 <script>
@@ -11411,11 +11394,6 @@ window._tosShownThisSession = false;
 <!-- ═══ Studio redesign layer: clearer hierarchy, faster first action ═══ -->
 <style>
   :root{--studio-ink:#14286E;--studio-cyan:#00AAC8;--studio-mint:#0D9488;--studio-line:#dfe8ee}
-  #nav{height:52px;padding:0 18px;background:linear-gradient(112deg,#10224a 0%,#143d67 58%,#0a6b77 100%);box-shadow:0 4px 18px rgba(20,40,110,.16);gap:4px}
-  #nav .ntab{height:52px;font-size:12px;border-top:0;border-bottom:3px solid transparent}
-  #nav .ntab.on{background:rgba(255,255,255,.12);border-bottom-color:#67e8f9}
-  #nav .logo{margin-right:16px}
-  #main{height:calc(100vh - 52px - 24px)}
   @media(max-width:720px){#canva-note{display:none!important}}
   /* editor: make the canvas feel like a workspace, not a form */
   #ca{background:#edf2f6}
@@ -11430,54 +11408,15 @@ window._tosShownThisSession = false;
 </style>
 
 <style>
-#nav .logo{border:0;background:none}
-#nav-select{display:none}
 .png-size{display:flex;align-items:center;gap:10px;font-weight:600;color:#37546e;margin-bottom:7px}
 #png-size{min-width:0;flex:1;border-radius:7px;border:1px solid #c3d1db;color:#183854;background:white;font-size:12px;padding:6px 4px}
 @media(max-width:900px){#png-size{min-height:42px;font-size:14px}}
 body.on-home #snack{pointer-events:none}
-#nav :focus-visible{outline:2px solid #8bece0;outline-offset:-3px}
-body.on-home #nav .ntab:not(.plain),body:not([data-tool="poster"]) #nav #nav-save,
-body:not([data-tool="poster"]) #nav #nav-open{display:none!important}
-#nav #ntab-home .tl{display:inline}
-#nav .ntab-act.plain .tl{display:inline}
-#nav .ntab-act{border:0}
-#nav #ntab-home{color:#b4f8f7}
-#nav #build-ts{display:none}
-#nav .ver{font-size:12px;color:#d0e1ee}
 #pg-res{display:none;min-width:0}
 #app-footer a,#app-footer span{color:#62758a}
 body:not([data-tool="poster"]) #canva-note{display:none!important}
-@media(max-width:1400px){
-  body:not(.on-home) #nav .ver{display:none}
-  #nav .ntab{padding-inline:8px}
-  #nav .logo{margin-right:6px}
-}
-@media(max-width:1280px){
-  #nav .ntab-act:not(.plain) .tl{display:none}
-}
-@media(max-width:1170px){
-  #nav{padding-inline:12px;gap:2px}
-  #nav .logo{margin-right:4px}
-  #nav .ntab{padding:0 8px}
-  #nav .ntab svg{width:15px;height:15px}
-  #nav .ntab:not(.ntab-act) .tl{display:inline}
-  #nav .logo span,#nav .ver{display:none}
-  body.on-home #nav .logo span{display:inline}
-}
-@media(max-width:1060px){
-  #nav{padding:0 8px;gap:4px}
-  #nav button.ntab:not(.ntab-act):not(#ntab-home),body:not(.on-home) #nav .logo,body:not(.on-home) #nav .plain{display:none}
-  body:not(.on-home) #nav .logo{display:none!important}
-  body:not(.on-home) #nav-select{display:block;order:-1;background:#214861;color:white;border:1px solid #ffffff55;border-radius:8px;font-size:14px;padding:7px 6px;min-width:0;height:40px}
-  #nav #ntab-home{order:-2;padding:0 8px 0 4px;font-size:14px}
-  #nav .ntab-act{min-width:40px;justify-content:center;margin:0;padding:0}
-  #nav .ntab svg{width:18px;height:18px}
-  #nav .spacer{order:0;min-width:0}
-  #nav .ntab-act.plain{padding:0 6px}
-}
 @media(max-width:900px){
-  #main{height:calc(100vh - 52px);height:calc(100dvh - 52px)}
+  #main{height:calc(100vh - var(--nav-height));height:calc(100dvh - var(--nav-height))}
   #app-footer{display:none}
   #pg-res{padding:14px!important}
   #res-search{width:100%!important;font-size:16px!important}
@@ -11490,19 +11429,6 @@ body:not([data-tool="poster"]) #canva-note{display:none!important}
   .cv-head h3,.tos-head h2{font-size:14px!important}
   .cv-foot a{white-space:normal}
   .cv-box,.tos-box{max-height:92dvh}
-}
-@media(max-width:410px){
-  #nav{gap:1px;padding-inline:5px}
-  #nav #ntab-home{font-size:13px;padding:0 5px}
-  #nav .ntab-act{min-width:37px}
-  body[data-tool="poster"] #nav-select{max-width:98px;padding-inline:3px;font-size:13px}
-  #nav .logo img{height:22px!important}
-  #nav .logo span{font-size:12px!important}
-  #nav .logo{gap:4px!important}
-}
-@media(max-width:355px){
-  #nav #ntab-home svg{display:none}
-  body[data-tool="poster"] #nav-select{max-width:89px}
 }
 </style>
 <!-- 窄螢幕海報工具列：與桌面版共用範本、屬性、頁面及匯出控制項 -->
@@ -11654,7 +11580,7 @@ const posterMobile=(()=>{
     // 手機鍵盤通常只改變可見視窗，讓文字欄與預覽一起保持在可視範圍。
     const keyboard=active() && viewport && viewport.scale===1 && innerHeight-viewport.height>120;
     if(keyboard){
-      body.style.setProperty('--pm-keyboard-height',Math.max(220,viewport.height-52)+'px');
+      body.style.setProperty('--pm-keyboard-height',Math.max(220,viewport.height-get('nav').offsetHeight)+'px');
       body.style.setProperty('--pm-keyboard-tools',Math.min(185,viewport.height*.36)+'px');
     }else{
       body.style.removeProperty('--pm-keyboard-height');
@@ -11979,7 +11905,7 @@ const posterMobile=(()=>{
 <script src="./photo-workflow.js"></script>
 <link rel="stylesheet" href="./qr-workflow.css">
 <script src="./qr-workflow.js"></script>
-<link rel="stylesheet" href="./studio-workspace.css">
+<link rel="stylesheet" href="./studio-workspace.css?v=3.11">
 <script src="./studio-workspace.js"></script>
 <link rel="stylesheet" href="./catalog.css">
 <dialog id="layout-form" aria-labelledby="layout-title">
@@ -11998,9 +11924,9 @@ const posterMobile=(()=>{
     <footer><button type="button" id="layout-reset">還原範例</button><span id="layout-message" role="status"></span><button type="submit" id="layout-apply">帶入海報編輯</button></footer>
   </form>
 </dialog>
-<link rel="stylesheet" href="./home.css">
-<script src="./catalog.js"></script>
-<script src="./home.js"></script>
+<link rel="stylesheet" href="./home.css?v=3.11">
+<script src="./catalog.js?v=3.11"></script>
+<script src="./home.js?v=3.11"></script>
 
 </body>
 </html>

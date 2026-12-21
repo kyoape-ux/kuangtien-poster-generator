@@ -2,7 +2,7 @@
 (() => {
   const el=id=>document.getElementById(id);
   const home=el('pg-home'), search=el('home-search');
-  const rows=[el('home-invitations'),...el('home-sections').querySelectorAll('.hub-section')];
+  const rows=el('home-sections').querySelectorAll('.hub-section,.hub-family');
   const filters=new Map(Array.from(el('hub-filters').children,button=>[button.dataset.filter,button]));
   let selected='all';
   const tools=new Map(Array.from(home.querySelectorAll('[data-tool]'),button=>[button.id,button]));
@@ -18,7 +18,7 @@
       const target=tools.get(id),chip=document.createElement('button');
       chip.type='button';
       chip.dataset.recent=id;
-      chip.textContent=target.querySelector('b').textContent;
+      chip.textContent=target.dataset.recentLabel||target.querySelector('b').textContent;
       if(target.download)chip.textContent+=' ↓';
       chip.addEventListener('click',()=>target.click());
       return chip;
@@ -40,13 +40,13 @@
     if(event.key===key||event.key===null){recent=readHistory();showHistory()}
   });
 
-  const normalize=s=>s.normalize('NFKC').trim().toLowerCase().replace(/[×*]/g,'x');
-  // 允許數字與英文之間留空白，例如 Ａ２、QR code 和 1920 × 1080。
+  // 尺寸保留寬高順序，例如「1080 × 1920」只搜尋直式；其餘空格仍可組合多個關鍵字。
+  const normalize=s=>s.normalize('NFKC').trim().toLowerCase().replace(/[×*]/g,'x').replace(/(\d)\s*x\s*(?=\d)/g,'$1x');
   const index=new Map();
   function indexLabels(){
     for(const button of tools.values()){
       const title=filters.get(button.dataset.group)?.textContent||'';
-      const terms=[title,button.textContent,button.dataset.keywords];
+      const terms=[title,button.textContent,button.dataset.recentLabel,button.dataset.keywords];
       index.set(button,normalize(terms.join(' ')).replace(/\s+/g,''));
     }
   }
@@ -67,8 +67,9 @@
       if(hit&&!button.disabled)matches.push(button);
     }
     for(const row of rows)row.hidden=!row.querySelector('[data-tool]:not([hidden])');
-    for(const sample of el('home-invitations').querySelectorAll('[data-preview]')){
-      sample.hidden=el('home-invitations').querySelector('[data-tpl="'+sample.dataset.preview+'"]').hidden;
+    for(const sample of el('home-sections').querySelectorAll('.hub-family [data-preview]')){
+      const button=sample.closest('.hub-family').querySelector('[data-tpl="'+sample.dataset.preview+'"]');
+      sample.hidden=!button||button.hidden;
     }
     el('home-count').textContent=active?'找到 '+matches.length+' 個功能':'';
     el('home-empty').hidden=!active||!!matches.length||!!home.querySelector('[data-tool]:disabled:not([hidden])');
@@ -81,10 +82,21 @@
     if(focus)search.focus();
   }
   el('home-reset').onclick=el('home-all').onclick=()=>reset();
+  const shortcut=search.nextElementSibling;
+  shortcut.textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K';
+  document.addEventListener('keydown',event=>{
+    if(event.defaultPrevented||event.isComposing||event.altKey||event.shiftKey||
+       !(event.metaKey||event.ctrlKey)||event.key.toLowerCase()!=='k')return;
+    if(!document.body.classList.contains('on-home')||document.querySelector('dialog[open]')||
+       el('tos-overlay').offsetHeight||el('canva-overlay').offsetHeight)return;
+    event.preventDefault();
+    search.focus();
+    search.select();
+  });
   search.addEventListener('input',()=>{selected='all';filter();home.scrollTop=0});
   search.addEventListener('keydown',event=>{
     if(event.isComposing||event.keyCode===229)return;
-    if(event.key==='Escape'){event.preventDefault();reset()}
+    if(event.key==='Escape'){event.preventDefault();reset(false);search.blur()}
     if(event.key==='Enter'&&search.value.trim()&&matches.length===1){
       event.preventDefault();
       const button=matches[0];
@@ -102,6 +114,7 @@
   // 從編輯器上方工具列切換功能也算一次，不把程式自動切頁記成操作。
   el('nav').addEventListener('click',event=>{
     const button=event.target.closest('button');
+    if(button?.matches('.logo,#ntab-home'))reset(false);
     const id=button?.id.replace(/^(ntab|nav)-/,'home-');
     if(tools.has(id))setHistory([id,...recent]);
   });
